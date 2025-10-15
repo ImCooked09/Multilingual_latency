@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multilingual Latency Tester</title>
+  
+  <!-- Modern Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>🎙 Multilingual Latency Tester</h1>
+      <p>Analyze response latency and speech recognition for English & Urdu using Whisper models.</p>
+    </header>
+
+    <section class="panel">
+      <div class="field-group">
+        <label>Name</label>
+        <input id="name" type="text" placeholder="Enter participant name" required />
+      </div>
+
+      <div class="field-group">
+        <label>Age Group</label>
+        <select id="age" required>
+          <option value="">Select</option>
+          <option value="A (Under 10)">Under 10</option>
+          <option value="B (18–30)">18–30</option>
+          <option value="C (Above 30)">Above 30</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Language</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="ur">Urdu</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Whisper Model</label>
+        <select id="model_choice">
+          <option value="tiny" selected>Tiny (fast)</option>
+          <option value="base">Base (balanced)</option>
+          <option value="small">Small (accurate)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Command Type</label>
+        <select id="command_type">
+          <option value="Custom">Custom</option>
+          <option value="OpenApp">Open App</option>
+          <option value="PlayMusic">Play Music</option>
+          <option value="TurnOnLight">Turn On Light</option>
+          <option value="SearchWeb">Search Web</option>
+        </select>
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consent" required />
+        <label for="consent">I consent to my voice being recorded for this research.</label>
+      </div>
+
+      <div class="controls">
+        <button id="recordBtn" class="btn primary">🎤 Start Recording (10s)</button>
+        <button id="stopBtn" class="btn secondary" disabled>⏹ Stop</button>
+      </div>
+
+      <div id="preview" class="preview hidden">
+        <audio id="audioPreview" controls></audio>
+        <div class="controls">
+          <button id="confirmBtn" class="btn success">✅ Confirm & Upload</button>
+          <button id="retryBtn" class="btn danger">🔁 Retry</button>
+        </div>
+      </div>
+
+      <div id="result" class="result">
+        <p id="status">Status: Ready</p>
+        <p id="recognized">Recognized: —</p>
+        <p id="latency">Latency: —</p>
+      </div>
+
+      <div class="links">
+        <a href="/results" target="_blank">View Results</a>
+        <a href="/download">Download CSV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed for Research • Modern Dark Edition</p>
+  </footer>
+
+  <div id="loadingOverlay" class="overlay hidden">
+    <div class="loader"></div>
+    <p>Processing...</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
